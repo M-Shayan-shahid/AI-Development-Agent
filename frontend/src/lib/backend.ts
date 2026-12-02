@@ -21,7 +21,7 @@ export async function forward(path: string, init?: RequestInit, { raw = false } 
     if (!response.ok) {
       // Never pass backend details (stack traces, provider errors) through to the browser.
       const error = response.status === 404 ? "That run doesn’t exist on the backend."
-        : response.status === 403 ? "The backend rejected the API key. Check BACKEND_API_KEY in .env.local."
+        : response.status === 403 ? "The backend rejected the API key. In your deployment settings, make the frontend’s BACKEND_API_KEY match the backend’s AUTHENTICATED_KEY, then redeploy or restart the affected services."
         : response.status === 429 ? "The model is rate limited. Wait a moment and try again."
         : response.status === 422 ? "The backend rejected this request."
         : "The team couldn’t finish this run. Check the FastAPI logs.";

@@ -232,7 +232,7 @@ Deploy, open the Vercel URL and try a small task such as "Write a calculator in 
 
 | Problem | Fix |
 |---|---|
-| Every request is rejected for the API key | Make both key values identical, then redeploy the frontend |
+| Every request is rejected for the API key | In the frontend host's deployment settings, set `BACKEND_API_KEY` to exactly the same value as `AUTHENTICATED_KEY` in the backend host's settings. Apply changes to the affected services: redeploy/restart the frontend after changing its key, and restart/redeploy the backend after changing its key. Do not put production keys in `.env.local` or commit them. |
 | First request is slow or fails | Open the backend `/docs` page, wait for it to load, retry |
 | Run stops at about 5 minutes | Vercel's limit. Ask for a smaller program |
 | Run fails with a rate limit in the Render logs | Wait, or try again the next day |

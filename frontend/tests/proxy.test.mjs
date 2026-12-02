@@ -72,7 +72,13 @@ test('proxy: adds the API key, validates input, hides backend errors', { timeout
       assert.equal(res.status, expected);
       const text = await res.text();
       assert.ok(!text.includes('secret-provider-token'));
-      assert.ok(JSON.parse(text).error);
+      const { error } = JSON.parse(text);
+      assert.ok(error);
+      if (code === 403) {
+        assert.match(error, /deployment settings/);
+        assert.match(error, /BACKEND_API_KEY/);
+        assert.match(error, /AUTHENTICATED_KEY/);
+      }
     }
   });
   await t.test('explains when FastAPI is down', async () => {
